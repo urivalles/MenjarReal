@@ -318,6 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
             : profile.types.map(type => recipeClassification.types[type]);
         const badges = [...uses, ...Object.keys(recipeClassification.status)
             .filter(key => labels[key]).map(key => recipeClassification.status[key])];
+        if (recipe.retryLabel) badges.push(recipe.retryLabel);
         return badges.map(label => `<li>${escapeHtml(label)}</li>`).join('');
     }
 
@@ -672,6 +673,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <h2 class="modal-title" id="recipe-detail-title">${escapeHtml(recipe.title)}</h2>
             ${recipe.description ? `<p>${escapeHtml(recipe.description)}</p>` : ''}
             <ul class="recipe-tags" id="recipe-detail-tags" aria-label="Etiquetes">${recipeTags(recipe)}</ul>
+            ${recipe.trialFeedback ? `<p class="planner-help"><strong>Valoració personal:</strong> ${escapeHtml(recipe.trialFeedback)}</p>` : ''}
             ${plateParts.length ? `<p class="planner-help">Grups principals del plat · ${plateParts.map(part => recipeClassification.parts[part]).join(' · ')}</p>` : ''}
             ${gluten ? `<div class="modal-section detail-note"><h4>${escapeHtml(gluten.title)}</h4><p>${escapeHtml(gluten.note)}</p><details><summary>Etiquetes i preparació</summary><p>Comprova els productes i els opcionals que facis servir. Si cal evitar traces, també cal evitar el contacte amb gluten en utensilis, superfícies, aigua o oli compartits. Aquesta guia no certifica el plat ni canvia els ingredients de la compra.</p><ul class="detail-list">${glutenGuide.sources.map(source => `<li><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)}</a></li>`).join('')}</ul></details></div>` : ''}
             <div class="detail-facts">${recipe.time ? `<span>${escapeHtml(recipe.time)} totals</span>` : ''}
