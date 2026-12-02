@@ -742,6 +742,8 @@ const maydenRecipes = [
     },
     {
         id: 503, title: 'Amanida de pollastre i pasta de cigrons',
+        retryLabel: 'Torna-la a provar si vols',
+        trialFeedback: 'Provada dues vegades amb variants, no la recepta original de MaydenFit. Primera prova: pasta de blat de moro, tonyina i ou en lloc de pollastre; salsa d’alvocat, iogurt, llimona i menta. Segona prova: variant amb rúcula i ceba morada en lloc d’espinacs. Cap de les dues versions ha agradat: no és un plat que vingui de gust a l’hivern. Potser donar-li una altra oportunitat a l’estiu.',
         description: 'Amanida freda de pasta de cigrons amb pollastre, enciam, espinacs i tomàquet. L’alvocat i el iogurt grec fan la salsa cremosa.',
         kcal: 481, protein: 43, carbs: 47, fiber: 14, fat: 12, video: 'wD0ORdko1Bk', servings: 1, time: '20 min',
         ingredients: [['Pasta de cigrons', '50 g'], ['Enciam', '1 grapat'], ['Tomàquet', '1 unitat'], ['Pollastre cuit', '100 g'],
