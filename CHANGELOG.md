@@ -31,3 +31,6 @@ Fites reconstruïdes a partir dels commits disponibles. Les entrades agrupen can
 
 - Eliminat el paràgraf introductori redundant «Explica breument com et trobes...» de Consells; es manté el formulari i el tutorial.
 - Opcions compactades en una icona d’engranatge amb etiqueta accessible; comprovació manual d’actualitzacions traslladada al menú i amb estat de resultat, conservant l’avís existent per activar les versions noves. La comprovació també es demana en obrir l’app. Versió de memòria cau actualitzada.\n
+## 2026-12-02
+
+- Amanida MaydenFit amb pasta de cigrons: etiqueta «Torna-la a provar si vols» i valoració de dues variants personals que no han agradat a l’hivern. La recepta original continua diferenciada de les proves.
