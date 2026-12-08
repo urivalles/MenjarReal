@@ -52,7 +52,7 @@ const appData = (() => {
         const recipeRatings = value.recipeRatings ?? {};
         if (!recipeRatings || typeof recipeRatings !== 'object' || Array.isArray(recipeRatings) ||
             !Object.entries(recipeRatings).every(([id, rating]) =>
-                /^[1-9]\\d*$/.test(id) && Number.isSafeInteger(Number(id)) &&
+                /^[1-9]\d*$/.test(id) && Number.isSafeInteger(Number(id)) &&
                 rating && typeof rating === 'object' && !Array.isArray(rating) &&
                 Number.isInteger(rating.score) && rating.score >= 1 && rating.score <= 5 &&
                 typeof rating.comment === 'string' && rating.comment.length <= recipeRatingCommentLimit)) {
