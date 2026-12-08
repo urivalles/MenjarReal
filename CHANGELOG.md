@@ -34,3 +34,8 @@ Fites reconstruïdes a partir dels commits disponibles. Les entrades agrupen can
 ## 2026-12-02
 
 - Amanida MaydenFit amb pasta de cigrons: etiqueta «Torna-la a provar si vols» i valoració de dues variants personals que no han agradat a l’hivern. La recepta original continua diferenciada de les proves.
+
+## 2026-12-08
+
+- Valoracions manuals de receptes amb puntuació d’1 a 5 estrelles, comentari opcional i opció d’esborrar. Es conserven al navegador i a les còpies JSON, independentment de les notes i els estats existents.
+- Missatge «Hola Ripoll» a la pantalla principal del receptari. Actualització de la memòria cau de la PWA.
