@@ -21,6 +21,8 @@ L’inventari detalla les fitxes i les fonts del catàleg. [Inventari del recept
 
 - **Actualitzacions i Opcions, 26 de novembre de 2026.** Menú compacte d’engranatge, comprovació manual amb resultat explícit i comprovació inicial. Cal validar el flux al mòbil i el cas d’una nova versió disponible.\n\n- **Valoració personal de receptes, 2 de desembre de 2026.** Dues variants de l’amanida MaydenFit no han agradat; fitxa marcada per reconsiderar-la a l’estiu sense alterar la recepta original. Comprovació visual al mòbil pendent.
 
+- **Valoracions manuals, 8 de desembre de 2026.** Afegit formulari per puntuar de l’1 al 5 amb comentaris, persistència local i compatibilitat de còpies anteriors. Salutació «Hola Ripoll» al receptari. Verificació visual en dispositiu pendent.
+
 ## Pendent de completar
 
 | Tasca | Estat i pas per reprendre-la |
