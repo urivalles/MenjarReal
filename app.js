@@ -35,6 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
         value => value && typeof value === 'object' && !Array.isArray(value)));
     let recipeStatuses = JSON.parse(appData.getItem('recipeStatuses'));
     let recipeNotes = JSON.parse(appData.getItem('recipeNotes'));
+    let recipeRatings = JSON.parse(appData.getItem('recipeRatings'));
     let savedMenus = JSON.parse(appData.getItem('savedMenus'));
     let adoptedRecipes = readStored('adoptedRecipes', [], value => Array.isArray(value) &&
         value.every(id => Number.isInteger(id) && recipes.some(recipe =>
@@ -658,6 +659,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const source = recipeCatalog.sourceFor(recipe);
         const defaultStatus = recipeClassification.defaultStatus(recipe);
         const personalNote = recipeNotes[recipe.id] || '';
+        const personalRating = recipeRatings[recipe.id] || null;
         const instructions = recipe.instructions || 'Preparació pendent de confirmar.';
         const plateParts = recipeClassification.profile(recipe).parts;
         const steps = instructions.trim().split(/(?:^|\n)\s*\d+[.)]\s+/).filter(step => step.trim()).map(step => step.trim());
@@ -729,6 +731,23 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span role="status"></span>
                     <button type="button" class="btn-outline">Atura</button>
                 </div>` : ''}
+                <details class="recipe-personal-note recipe-personal-rating"${personalRating ? ' open' : ''}>
+                    <summary>La meva valoració${personalRating ? ` · ${'★'.repeat(personalRating.score)}${'☆'.repeat(5 - personalRating.score)}` : ''}</summary>
+                    <form id="recipe-rating-form" class="form-group">
+                        <label for="recipe-rating-score">Puntuació</label>
+                        <select id="recipe-rating-score" required>
+                            <option value="">Tria d’1 a 5 estrelles</option>
+                            ${[1, 2, 3, 4, 5].map(score => `<option value="${score}"${personalRating?.score === score ? ' selected' : ''}>${'★'.repeat(score)}${'☆'.repeat(5 - score)} · ${score}/5</option>`).join('')}
+                        </select>
+                        <label for="recipe-rating-comment">Comentari (opcional)</label>
+                        <textarea id="recipe-rating-comment" rows="3" maxlength="${appData.recipeRatingCommentLimit}" placeholder="Com ha quedat? Què canviaries o provaries una altra vegada?">${escapeHtml(personalRating?.comment || '')}</textarea>
+                        <div class="recipe-rating-actions">
+                            <button type="submit" class="btn-outline">Desa la valoració</button>
+                            <button type="button" class="btn-outline" id="recipe-rating-clear"${personalRating ? '' : ' hidden'}>Esborra la valoració</button>
+                        </div>
+                        <p class="planner-feedback" role="status"></p>
+                    </form>
+                </details>
                 <details class="recipe-personal-note"${personalNote ? ' open' : ''}>
                     <summary>La meva nota</summary>
                     <form id="recipe-note-form" class="form-group">
@@ -762,6 +781,35 @@ document.addEventListener('DOMContentLoaded', () => {
         bindPhotoFallback(modalBody);
         mountRecipeServings(recipe, initialServings);
         mountRecipeSteps(steps);
+        const ratingForm = modalBody.querySelector('#recipe-rating-form');
+        const ratingScore = ratingForm.querySelector('#recipe-rating-score');
+        const ratingComment = ratingForm.querySelector('#recipe-rating-comment');
+        const ratingClear = ratingForm.querySelector('#recipe-rating-clear');
+        const ratingFeedback = ratingForm.querySelector('[role="status"]');
+        function saveRating(erase = false) {
+            const score = Number(ratingScore.value);
+            if (!erase && (!Number.isInteger(score) || score < 1 || score > 5)) {
+                ratingFeedback.textContent = 'Tria una puntuació d’1 a 5.';
+                return;
+            }
+            const next = { ...recipeRatings };
+            if (erase) delete next[recipe.id];
+            else next[recipe.id] = { score, comment: ratingComment.value.trim() };
+            try {
+                recipeRatings = appData.update({ recipeRatings: next }).recipeRatings;
+                if (erase) { ratingScore.value = ''; ratingComment.value = ''; }
+                ratingClear.hidden = erase;
+                const current = recipeRatings[recipe.id];
+                modalBody.querySelector('.recipe-personal-rating > summary').textContent =
+                    'La meva valoració' + (current ? ' · ' + '★'.repeat(current.score) + '☆'.repeat(5 - current.score) : '');
+                ratingFeedback.textContent = erase ? 'Valoració esborrada.' : 'Valoració desada.';
+                filterRecipes();
+            } catch (error) {
+                ratingFeedback.textContent = error.message;
+            }
+        }
+        ratingForm.addEventListener('submit', event => { event.preventDefault(); saveRating(); });
+        ratingClear.addEventListener('click', () => saveRating(true));
         const noteForm = modalBody.querySelector('#recipe-note-form');
         const noteInput = noteForm.querySelector('textarea');
         const noteFeedback = noteForm.querySelector('[role="status"]');
@@ -1037,7 +1085,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const restored = appData.restore(pendingBackup);
             customRecipes = restored.customRecipes; recipeCatalog.replaceCustomRecipes(customRecipes);
             myFridge = restored.myFridge; fridgePreferences = restored.fridgePreferences; weeklyPlanner = restored.weeklyPlanner; adoptedRecipes = restored.adoptedRecipes;
-            shoppingList = restored.shoppingList; shoppingUndo = null; recipeStatuses = restored.recipeStatuses; recipeNotes = restored.recipeNotes;
+            shoppingList = restored.shoppingList; shoppingUndo = null; recipeStatuses = restored.recipeStatuses; recipeNotes = restored.recipeNotes; recipeRatings = restored.recipeRatings;
             savedMenus = restored.savedMenus;
             refreshSavedShopping();
             pendingBackup = null; restoreDataBtn.disabled = true; importDataFile.value = '';
