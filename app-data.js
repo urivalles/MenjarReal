@@ -3,10 +3,11 @@
 const appData = (() => {
     const key = 'realfood.data.v1';
     const requiredFields = ['customRecipes', 'myFridge', 'weeklyPlanner', 'adoptedRecipes'];
-    const fields = [...requiredFields, 'shoppingList', 'fridgePreferences', 'recipeStatuses', 'recipeNotes', 'savedMenus'];
+    const fields = [...requiredFields, 'shoppingList', 'fridgePreferences', 'recipeStatuses', 'recipeNotes', 'recipeRatings', 'savedMenus'];
     const recipeNoteLimit = 1000;
+    const recipeRatingCommentLimit = 1000;
     const savedMenuNameLimit = 80;
-    const empty = () => ({ version: 1, customRecipes: [], myFridge: [], weeklyPlanner: weeklyPlannerEngine.normalizeState(null), adoptedRecipes: [], recipeStatuses: {}, recipeNotes: {}, savedMenus: [], shoppingList: shoppingListEngine.empty(), fridgePreferences: recipeCatalog.fridgeDefaults() });
+    const empty = () => ({ version: 1, customRecipes: [], myFridge: [], weeklyPlanner: weeklyPlannerEngine.normalizeState(null), adoptedRecipes: [], recipeStatuses: {}, recipeNotes: {}, recipeRatings: {}, savedMenus: [], shoppingList: shoppingListEngine.empty(), fridgePreferences: recipeCatalog.fridgeDefaults() });
     let warning = '';
     let unreadablePrimary = false;
     let lastStoredDocument = null;
@@ -48,7 +49,16 @@ const appData = (() => {
                 typeof note === 'string' && note.trim() && note.length <= recipeNoteLimit)) {
             throw new Error('Hi ha notes de receptes no vàlides.');
         }
-        return { version: 1, recipeStatuses: { ...recipeStatuses }, recipeNotes: { ...recipeNotes }, savedMenus, customRecipes, myFridge: [...value.myFridge], weeklyPlanner: normalizedPlanner, adoptedRecipes: [...new Set(value.adoptedRecipes)], shoppingList, fridgePreferences };
+        const recipeRatings = value.recipeRatings ?? {};
+        if (!recipeRatings || typeof recipeRatings !== 'object' || Array.isArray(recipeRatings) ||
+            !Object.entries(recipeRatings).every(([id, rating]) =>
+                /^[1-9]\\d*$/.test(id) && Number.isSafeInteger(Number(id)) &&
+                rating && typeof rating === 'object' && !Array.isArray(rating) &&
+                Number.isInteger(rating.score) && rating.score >= 1 && rating.score <= 5 &&
+                typeof rating.comment === 'string' && rating.comment.length <= recipeRatingCommentLimit)) {
+            throw new Error('Hi ha valoracions de receptes no vàlides.');
+        }
+        return { version: 1, recipeStatuses: { ...recipeStatuses }, recipeNotes: { ...recipeNotes }, recipeRatings: Object.fromEntries(Object.entries(recipeRatings).map(([id, rating]) => [id, { score: rating.score, comment: rating.comment }])), savedMenus, customRecipes, myFridge: [...value.myFridge], weeklyPlanner: normalizedPlanner, adoptedRecipes: [...new Set(value.adoptedRecipes)], shoppingList, fridgePreferences };
     }
 
     function readLegacy(name, fallback) {
@@ -120,5 +130,5 @@ const appData = (() => {
         return validate(value.data);
     }
 
-    return { key, recipeNoteLimit, savedMenuNameLimit, getItem, setItem, update, snapshot, restore: value => replace(value, true), backup, parseBackup, validate, get warning() { return warning; } };
+    return { key, recipeNoteLimit, recipeRatingCommentLimit, savedMenuNameLimit, getItem, setItem, update, snapshot, restore: value => replace(value, true), backup, parseBackup, validate, get warning() { return warning; } };
 })();
