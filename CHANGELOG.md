@@ -39,3 +39,7 @@ Fites reconstruïdes a partir dels commits disponibles. Les entrades agrupen can
 
 - Valoracions manuals de receptes amb puntuació d’1 a 5 estrelles, comentari opcional i opció d’esborrar. Es conserven al navegador i a les còpies JSON, independentment de les notes i els estats existents.
 - Missatge «Hola Ripoll» a la pantalla principal del receptari. Actualització de la memòria cau de la PWA.
+
+## 2026-12-15
+
+- Registrades com a tasques pendents la revisió dels vídeos de la llista de cuina de YouTube i les possibles receptes de mongetes amb espinacs i miso i ous al plat amb verdures de MaydenFit. Sense modificacions de l'app ni recordatori programat.
