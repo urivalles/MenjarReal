@@ -25,6 +25,11 @@ L’inventari detalla les fitxes i les fonts del catàleg. [Inventari del recept
 
 ## Pendent de completar
 
+| Revisar darrers vídeos de cuina guardats a YouTube | **Pendent de reprendre des de VS Code/Codex.** Quan l’usuari torni a treballar en MenjarReal, recordar-li que revisi els últims vídeos que ha afegit a la seva llista de reproducció de cuina de YouTube, n'identifiqui les receptes i incorpori les que vulgui al receptari. No programar recordatoris externs. |
+| Mongetes amb espinacs i pasta de miso | **Recepta candidata, no incorporada.** Localitzar el vídeo original a la llista de cuina de YouTube, contrastar ingredients, quantitats i elaboració; explicar on comprar pasta de miso i adaptar-la als criteris habituals de MenjarReal. |
+| Ous al plat amb verdures de MaydenFit | **Recepta candidata, no incorporada.** Localitzar el vídeo original de MaydenFit, recuperar-ne ingredients i passos, i valorar-ne la incorporació com a plat fàcil amb verdures. |
+
+
 | Tasca | Estat i pas per reprendre-la |
 | --- | --- |
 | Completar les fitxes parcials de MyRealFood | **Bloquejada per manca de font.** Hi ha set fitxes amb informació parcial i falta la quantitat de pasta en una fitxa de pesto. Calen les captures que mostrin els ingredients, les racions o els passos que falten. També falta confirmar quins plats hi havia a «Mis favoritas» i «Sopars». |
